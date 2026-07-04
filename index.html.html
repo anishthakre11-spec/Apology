@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 Months ❤️</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Segoe UI,sans-serif;background:linear-gradient(135deg,#ffdde1,#ee9ca7);color:#fff;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;text-align:center}
+h1{font-size:3rem}h2{font-size:2.2rem}
+button{padding:14px 26px;border:none;border-radius:40px;background:#fff;color:#d6336c;font-weight:bold;cursor:pointer}
+.card{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);padding:16px;border-radius:16px;margin:10px;max-width:320px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center}
+.hidden{display:none}
+.heart{position:fixed;bottom:-30px;font-size:20px;animation:float linear forwards}
+@keyframes float{to{transform:translateY(-120vh);opacity:0}}
+#no{position:relative}
+.photo{width:240px;height:240px;border:2px dashed #fff;border-radius:20px;display:flex;align-items:center;justify-content:center;margin:20px}
+#letter{max-width:700px;line-height:1.8;font-size:1.1rem}
+</style>
+</head>
+<body>
+<section id="s1">
+<h1>11 months.<br>and somehow,<br>i still fall for you every single day. ❤️</h1>
+<p>for vinisha.</p>
+<button onclick="go('s2')">continue</button>
+</section>
+
+<section id="s2" class="hidden">
+<h2>i'm sorry.</h2>
+<p id="letter">i know today wasn't easy. your day was already exhausting, you're on your period, and then i made it worse by forgetting something that mattered. i'm really sorry. i'm not trying to make excuses. i just want you to know that forgetting the date doesn't mean i've forgotten how important you are to me.</p>
+<button onclick="go('s3')">keep reading</button>
+</section>
+
+<section id="s3" class="hidden">
+<h2>11 reasons i love you</h2>
+<div class="grid" id="grid"></div>
+<button onclick="go('s4')">one more thing...</button>
+</section>
+
+<section id="s4" class="hidden">
+<h2>do you forgive me? 🥺</h2>
+<div>
+<button onclick="go('s5')">yes ❤️</button>
+<button id="no">no 😠</button>
+</div>
+</section>
+
+<section id="s5" class="hidden">
+<h2>happy 11 months ❤️</h2>
+<p id="counter"></p>
+<p style="max-width:700px">
+thank you for choosing me every single day. these 11 months have given me memories i'll always cherish.
+i know i messed up today, but i promise to do better—not because of a date, but because you're worth remembering every day.
+<br><br>
+i'd choose you again.<br>and again.<br>and again. ♾️
+</p>
+</section>
+
+<script>
+const reasons=[
+"your smile","your laugh","the way you always care about me","the way you care",
+"your random texts","your strength","the way you support me",
+"our memories","the way you make me feel safe","everything we dream about","simply because you're you."
+];
+reasons.forEach((r,i)=>{
+let d=document.createElement('div');
+d.className='card';
+d.innerHTML='<h3>Reason '+(i+1)+'</h3><p>'+r+'</p>';
+grid.appendChild(d);
+});
+function go(id){
+document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+if(id==='s5')celebrate();
+}
+const no=document.getElementById('no');
+no.onmouseover=()=>{no.style.position='absolute';no.style.left=Math.random()*80+'vw';no.style.top=Math.random()*80+'vh';};
+
+function celebrate(){
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='heart';
+h.textContent=Math.random()>.5?'❤️':'💕';
+h.style.left=Math.random()*100+'vw';
+h.style.animationDuration=(4+Math.random()*4)+'s';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},120);
+const start=new Date("2025-08-04T00:00:00");
+setInterval(()=>{
+let diff=Date.now()-start;
+let d=Math.floor(diff/86400000);
+counter.textContent="we've been together for "+d+" days ❤️";
+},1000);
+}
+</script>
+</body>
+</html>
